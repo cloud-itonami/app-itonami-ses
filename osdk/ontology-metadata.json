@@ -1,0 +1,2230 @@
+{
+  "actionTypes": {
+    "close-anken": {
+      "apiName": "close-anken",
+      "description": "Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.",
+      "displayName": "案件クローズ",
+      "operations": [
+        {
+          "objectTypeApiName": "Anken",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "ankenBudget": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AnkenBudget",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenReceivedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AnkenReceivedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ankenStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ankenTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenUpdatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AnkenUpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ingestedEmailId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IngestedEmailId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.close-anken",
+      "status": "ACTIVE"
+    },
+    "extract-anken-from-email": {
+      "apiName": "extract-anken-from-email",
+      "description": "Trigger LLM extraction of a 案件 from an ingested email, creating a new Anken object linked to the source IngestedEmail.",
+      "displayName": "案件抽出",
+      "operations": [
+        {
+          "objectTypeApiName": "Anken",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "ankenBudget": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AnkenBudget",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenReceivedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AnkenReceivedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ankenStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ankenTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "ankenUpdatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AnkenUpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ingestedEmailId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IngestedEmailId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.extract-anken-from-email",
+      "status": "ACTIVE"
+    },
+    "register-haken-moto": {
+      "apiName": "register-haken-moto",
+      "description": "Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.",
+      "displayName": "派遣元登録",
+      "operations": [
+        {
+          "objectTypeApiName": "HakenMoto",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hakenMotoEmail": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HakenMotoEmail",
+          "required": true,
+          "typeClasses": []
+        },
+        "hakenMotoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HakenMotoId",
+          "required": true,
+          "typeClasses": []
+        },
+        "hakenMotoIsActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HakenMotoIsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "hakenMotoName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HakenMotoName",
+          "required": true,
+          "typeClasses": []
+        },
+        "hakenMotoRegisteredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "HakenMotoRegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-haken-moto",
+      "status": "ACTIVE"
+    },
+    "submit-engineer-proposal": {
+      "apiName": "submit-engineer-proposal",
+      "description": "Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.",
+      "displayName": "エンジニア提案",
+      "operations": [
+        {
+          "objectTypeApiName": "EngineerProposal",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "ankenId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "proposalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposalIsAccepted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ProposalIsAccepted",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ProposalRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposalSubmittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposalSubmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-engineer-proposal",
+      "status": "ACTIVE"
+    },
+    "transition-anken-jokyo": {
+      "apiName": "transition-anken-jokyo",
+      "description": "Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.",
+      "displayName": "状況遷移",
+      "operations": [
+        {
+          "objectTypeApiName": "JokyoRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "ankenId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnkenId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jokyoFromState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JokyoFromState",
+          "required": true,
+          "typeClasses": []
+        },
+        "jokyoIsTerminal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "JokyoIsTerminal",
+          "required": false,
+          "typeClasses": []
+        },
+        "jokyoReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JokyoReason",
+          "required": true,
+          "typeClasses": []
+        },
+        "jokyoRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JokyoRecordId",
+          "required": true,
+          "typeClasses": []
+        },
+        "jokyoToState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JokyoToState",
+          "required": true,
+          "typeClasses": []
+        },
+        "jokyoTransitionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "JokyoTransitionedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.transition-anken-jokyo",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-ses under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "Anken": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "jokyoRecords",
+          "cardinality": "MANY",
+          "displayName": "jokyoRecords",
+          "linkTypeRid": "ri.Anken.anken-has-jokyo-record.JokyoRecord",
+          "objectTypeApiName": "JokyoRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "engineerProposals",
+          "cardinality": "MANY",
+          "displayName": "engineerProposals",
+          "linkTypeRid": "ri.Anken.anken-has-engineer-proposal.EngineerProposal",
+          "objectTypeApiName": "EngineerProposal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ingestedEmails",
+          "cardinality": "ONE",
+          "displayName": "ingestedEmails",
+          "foreignKeyPropertyApiName": "ingestedEmailId",
+          "linkTypeRid": "ri.IngestedEmail.ingested-email-yields-anken.Anken",
+          "objectTypeApiName": "IngestedEmail",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Anken",
+        "datasources": [],
+        "description": "An open placement (案件) extracted from an incoming email by the LLM pipeline. Each 案件 represents a specific engineer-placement opportunity offered by a 派遣元.",
+        "displayName": "案件",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ankenId",
+        "properties": {
+          "ankenBudget": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AnkenBudget",
+            "rid": "ri.Anken.ankenBudget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenDescription",
+            "rid": "ri.Anken.ankenDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenId",
+            "rid": "ri.Anken.ankenId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenReceivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AnkenReceivedAt",
+            "rid": "ri.Anken.ankenReceivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenStatus",
+            "rid": "ri.Anken.ankenStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenTitle",
+            "rid": "ri.Anken.ankenTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ankenUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AnkenUpdatedAt",
+            "rid": "ri.Anken.ankenUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Anken.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Anken.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Anken.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Anken.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IngestedEmailId",
+            "rid": "ri.Anken.ingestedEmailId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Anken.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Anken.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Anken",
+        "status": "ACTIVE",
+        "titleProperty": "ankenId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Engineer": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "engineer",
+          "cardinality": "ONE",
+          "displayName": "engineer",
+          "foreignKeyPropertyApiName": "proposalId",
+          "linkTypeRid": "ri.EngineerProposal.engineer-proposal-targets-engineer.Engineer",
+          "objectTypeApiName": "EngineerProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Engineer",
+        "datasources": [],
+        "description": "An individual engineer available for placement, tracked by the SES practice. Engineers are matched against 案件 during the 提案 phase.",
+        "displayName": "エンジニア",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "engineerId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Engineer.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Engineer.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerAvailability": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EngineerAvailability",
+            "rid": "ri.Engineer.engineerAvailability",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EngineerId",
+            "rid": "ri.Engineer.engineerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EngineerName",
+            "rid": "ri.Engineer.engineerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerPrimaryStack": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EngineerPrimaryStack",
+            "rid": "ri.Engineer.engineerPrimaryStack",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerRegisteredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EngineerRegisteredAt",
+            "rid": "ri.Engineer.engineerRegisteredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerSkillLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EngineerSkillLevel",
+            "rid": "ri.Engineer.engineerSkillLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Engineer.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Engineer.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalId",
+            "rid": "ri.Engineer.proposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Engineer.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Engineer.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Engineer",
+        "status": "ACTIVE",
+        "titleProperty": "engineerId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EngineerProposal": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anken",
+          "cardinality": "ONE",
+          "displayName": "anken",
+          "foreignKeyPropertyApiName": "ankenId",
+          "linkTypeRid": "ri.Anken.anken-has-engineer-proposal.EngineerProposal",
+          "objectTypeApiName": "Anken",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "engineerProposals",
+          "cardinality": "MANY",
+          "displayName": "engineerProposals",
+          "linkTypeRid": "ri.EngineerProposal.engineer-proposal-targets-engineer.Engineer",
+          "objectTypeApiName": "Engineer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "EngineerProposal",
+        "datasources": [],
+        "description": "A proposal linking a specific engineer to a 案件 during the 提案中 phase. Tracks whether the proposal was accepted or rejected.",
+        "displayName": "提案",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "proposalId",
+        "properties": {
+          "ankenId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenId",
+            "rid": "ri.EngineerProposal.ankenId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.EngineerProposal.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.EngineerProposal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.EngineerProposal.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.EngineerProposal.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalId",
+            "rid": "ri.EngineerProposal.proposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalIsAccepted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ProposalIsAccepted",
+            "rid": "ri.EngineerProposal.proposalIsAccepted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ProposalRate",
+            "rid": "ri.EngineerProposal.proposalRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalStatus",
+            "rid": "ri.EngineerProposal.proposalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalSubmittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposalSubmittedAt",
+            "rid": "ri.EngineerProposal.proposalSubmittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.EngineerProposal.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.EngineerProposal.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.EngineerProposal",
+        "status": "ACTIVE",
+        "titleProperty": "proposalId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "HakenMoto": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "ingestedEmails",
+          "cardinality": "MANY",
+          "displayName": "ingestedEmails",
+          "linkTypeRid": "ri.HakenMoto.haken-moto-sent-ingested-email.IngestedEmail",
+          "objectTypeApiName": "IngestedEmail",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "HakenMoto",
+        "datasources": [],
+        "description": "The originating company or entity that sends placement offers (案件) into the SES pipeline, typically via email.",
+        "displayName": "派遣元",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "hakenMotoId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.HakenMoto.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.HakenMoto.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.HakenMoto.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HakenMoto.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoEmail": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HakenMotoEmail",
+            "rid": "ri.HakenMoto.hakenMotoEmail",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HakenMotoId",
+            "rid": "ri.HakenMoto.hakenMotoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoIsActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HakenMotoIsActive",
+            "rid": "ri.HakenMoto.hakenMotoIsActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HakenMotoName",
+            "rid": "ri.HakenMoto.hakenMotoName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoRegisteredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "HakenMotoRegisteredAt",
+            "rid": "ri.HakenMoto.hakenMotoRegisteredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HakenMoto.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.HakenMoto.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.HakenMoto",
+        "status": "ACTIVE",
+        "titleProperty": "hakenMotoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IngestedEmail": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "hakenMoto",
+          "cardinality": "ONE",
+          "displayName": "hakenMoto",
+          "foreignKeyPropertyApiName": "hakenMotoId",
+          "linkTypeRid": "ri.HakenMoto.haken-moto-sent-ingested-email.IngestedEmail",
+          "objectTypeApiName": "HakenMoto",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "anken",
+          "cardinality": "MANY",
+          "displayName": "anken",
+          "linkTypeRid": "ri.IngestedEmail.ingested-email-yields-anken.Anken",
+          "objectTypeApiName": "Anken",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IngestedEmail",
+        "datasources": [],
+        "description": "A raw email ingested into the SES pipeline. The LLM extracts 案件 from each email and links them to the originating 派遣元.",
+        "displayName": "受信箱メール",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ingestedEmailId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IngestedEmail.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IngestedEmail.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IngestedEmail.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IngestedEmail.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hakenMotoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HakenMotoId",
+            "rid": "ri.IngestedEmail.hakenMotoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailExtractionConfidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "IngestedEmailExtractionConfidence",
+            "rid": "ri.IngestedEmail.ingestedEmailExtractionConfidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailFrom": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IngestedEmailFrom",
+            "rid": "ri.IngestedEmail.ingestedEmailFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IngestedEmailId",
+            "rid": "ri.IngestedEmail.ingestedEmailId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailProcessed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IngestedEmailProcessed",
+            "rid": "ri.IngestedEmail.ingestedEmailProcessed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailReceivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IngestedEmailReceivedAt",
+            "rid": "ri.IngestedEmail.ingestedEmailReceivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ingestedEmailSubject": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IngestedEmailSubject",
+            "rid": "ri.IngestedEmail.ingestedEmailSubject",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IngestedEmail.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IngestedEmail.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IngestedEmail",
+        "status": "ACTIVE",
+        "titleProperty": "ingestedEmailId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "JokyoRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anken",
+          "cardinality": "ONE",
+          "displayName": "anken",
+          "foreignKeyPropertyApiName": "ankenId",
+          "linkTypeRid": "ri.Anken.anken-has-jokyo-record.JokyoRecord",
+          "objectTypeApiName": "Anken",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "JokyoRecord",
+        "datasources": [],
+        "description": "A single state-transition record in the 状況 (placement status) state machine for a given 案件. Tracks progression through states like 新規 → 提案中 → 成約/失注.",
+        "displayName": "状況記録",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "jokyoRecordId",
+        "properties": {
+          "ankenId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnkenId",
+            "rid": "ri.JokyoRecord.ankenId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.JokyoRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.JokyoRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.JokyoRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.JokyoRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoFromState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JokyoFromState",
+            "rid": "ri.JokyoRecord.jokyoFromState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoIsTerminal": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "JokyoIsTerminal",
+            "rid": "ri.JokyoRecord.jokyoIsTerminal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JokyoReason",
+            "rid": "ri.JokyoRecord.jokyoReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoRecordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JokyoRecordId",
+            "rid": "ri.JokyoRecord.jokyoRecordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoToState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JokyoToState",
+            "rid": "ri.JokyoRecord.jokyoToState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jokyoTransitionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "JokyoTransitionedAt",
+            "rid": "ri.JokyoRecord.jokyoTransitionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.JokyoRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.JokyoRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.JokyoRecord",
+        "status": "ACTIVE",
+        "titleProperty": "jokyoRecordId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiSes",
+    "description": "Ontology for the SES (システムエンジニアリングサービス) engineer-placement pipeline: ingesting 案件 (anken) from email, extracting with LLM, tracking 状況 (jokyo) through a state machine, and serving via XRPC/MCP.",
+    "displayName": "SES 案件・状況管理",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ses-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
