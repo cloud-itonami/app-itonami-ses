@@ -11,34 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeAnken {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    ankenBudget: {
-      displayName: 'AnkenBudget';
+    ankenJokyoState: {
+      displayName: 'AnkenJokyoState';
       multiplicity: false;
       nullable: false;
-      type: 'double';
-    };
-    ankenDescription: {
-      displayName: 'AnkenDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ankenId: {
-      displayName: 'AnkenId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ankenReceivedAt: {
-      displayName: 'AnkenReceivedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    ankenStatus: {
-      displayName: 'AnkenStatus';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     ankenTitle: {
@@ -47,11 +23,11 @@ export namespace closeAnken {
       nullable: false;
       type: 'string';
     };
-    ankenUpdatedAt: {
-      displayName: 'AnkenUpdatedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -65,11 +41,23 @@ export namespace closeAnken {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    extractedAt: {
+      displayName: 'ExtractedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -77,8 +65,26 @@ export namespace closeAnken {
       nullable: false;
       type: 'string';
     };
-    ingestedEmailId: {
-      displayName: 'IngestedEmailId';
+    isRequired: {
+      displayName: 'IsRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    monthlyBudget: {
+      displayName: 'MonthlyBudget';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,32 +104,34 @@ export namespace closeAnken {
   };
 
   /**
-   * Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.
+   * Marks a placement offer as closed (filled or cancelled).
    */
   export interface Params {
-    readonly ankenBudget: ActionParam.PrimitiveType<'double'>;
-
-    readonly ankenDescription: ActionParam.PrimitiveType<'string'>;
-
-    readonly ankenId: ActionParam.PrimitiveType<'string'>;
-
-    readonly ankenReceivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly ankenStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ankenJokyoState: ActionParam.PrimitiveType<'string'>;
 
     readonly ankenTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly ankenUpdatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly extractedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedEmailId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly monthlyBudget: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace closeAnken {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.
+     * Marks a placement offer as closed (filled or cancelled).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeAnken.Params,
@@ -148,32 +156,33 @@ export namespace closeAnken {
 }
 
 /**
- * Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.
+ * Marks a placement offer as closed (filled or cancelled).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} ankenBudget
- * @param {ActionParam.PrimitiveType<"string">} ankenDescription
- * @param {ActionParam.PrimitiveType<"string">} ankenId
- * @param {ActionParam.PrimitiveType<"timestamp">} [ankenReceivedAt]
- * @param {ActionParam.PrimitiveType<"string">} [ankenStatus]
+ * @param {ActionParam.PrimitiveType<"string">} ankenJokyoState
  * @param {ActionParam.PrimitiveType<"string">} ankenTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} [ankenUpdatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [extractedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [ingestedEmailId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRequired]
+ * @param {ActionParam.PrimitiveType<"double">} monthlyBudget
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeAnken extends ActionDefinition<closeAnken.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeAnken';
-    description: 'Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.';
-    displayName: '案件クローズ';
+    description: 'Marks a placement offer as closed (filled or cancelled).';
+    displayName: 'Close Anken';
     modifiedEntities: {
       Anken: {
         created: true;

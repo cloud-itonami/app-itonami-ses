@@ -17,31 +17,32 @@ import type {
 
 export namespace JokyoRecord {
   export type PropertyKeys =
-    | 'ankenId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currentState'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jokyoFromState'
-    | 'jokyoIsTerminal'
-    | 'jokyoReason'
-    | 'jokyoRecordId'
-    | 'jokyoToState'
-    | 'jokyoTransitionedAt'
+    | 'ontologyVerificationState'
+    | 'previousState'
+    | 'repositoryAnchorId'
+    | 'transitionedAt'
+    | 'transitionReason'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anken: $SingleLinkAccessor<Anken>;
+    readonly parentAnken: $SingleLinkAccessor<Anken>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnkenId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ankenId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +52,21 @@ export namespace JokyoRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CurrentState'
+     */
+    readonly currentState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace JokyoRecord {
     /**
      *   property status: active
      *
-     *   display name: 'JokyoFromState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jokyoFromState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JokyoIsTerminal'
+     *   display name: 'PreviousState'
      */
-    readonly jokyoIsTerminal: $PropType['boolean'] | undefined;
+    readonly previousState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JokyoReason'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jokyoReason: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JokyoRecordId'
+     *   display name: 'TransitionedAt'
      */
-    readonly jokyoRecordId: $PropType['string'];
+    readonly transitionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JokyoToState'
+     *   display name: 'TransitionReason'
      */
-    readonly jokyoToState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'JokyoTransitionedAt'
-     */
-    readonly jokyoTransitionedAt: $PropType['timestamp'] | undefined;
+    readonly transitionReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +142,17 @@ export interface JokyoRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JokyoRecord';
-  primaryKeyApiName: 'jokyoRecordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JokyoRecord.ObjectSet;
     props: JokyoRecord.Props;
     linksType: JokyoRecord.Links;
     strictProps: JokyoRecord.StrictProps;
-    requiredProps: 'jokyoRecordId';
+    requiredProps: 'entityId';
     apiName: 'JokyoRecord';
-    description: 'A single state-transition record in the 状況 (placement status) state machine for a given 案件. Tracks progression through states like 新規 → 提案中 → 成約/失注.';
-    displayName: '状況記録';
+    description: 'A timestamped record of a state transition in the placement lifecycle.';
+    displayName: '状況記録 (Status Record)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface JokyoRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anken: $ObjectMetadata.Link<Anken, false>;
+      parentAnken: $ObjectMetadata.Link<Anken, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jokyoRecordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnkenId'
+       *   display name: 'CanonicalTargetId'
        */
-      ankenId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +187,21 @@ export interface JokyoRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CurrentState'
+       */
+      currentState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface JokyoRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JokyoFromState'
+       *   display name: 'OntologyVerificationState'
        */
-      jokyoFromState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JokyoIsTerminal'
+       *   display name: 'PreviousState'
        */
-      jokyoIsTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      previousState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JokyoReason'
+       *   display name: 'RepositoryAnchorId'
        */
-      jokyoReason: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JokyoRecordId'
+       *   display name: 'TransitionedAt'
        */
-      jokyoRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      transitionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JokyoToState'
+       *   display name: 'TransitionReason'
        */
-      jokyoToState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'JokyoTransitionedAt'
-       */
-      jokyoTransitionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      transitionReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface JokyoRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.JokyoRecord';
     status: 'ACTIVE';
-    titleProperty: 'jokyoRecordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const JokyoRecord = {
   type: 'object',
   apiName: 'JokyoRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jokyoRecordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JokyoRecord',

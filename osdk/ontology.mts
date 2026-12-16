@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ses under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objAnken = defineObject({
   apiName: "Anken",
-  displayName: "案件",
-  pluralDisplayName: "案件s",
-  description: "An open placement (案件) extracted from an incoming email by the LLM pipeline. Each 案件 represents a specific engineer-placement opportunity offered by a 派遣元.",
-  primaryKeyPropertyApiName: "ankenId",
-  titlePropertyApiName: "ankenId",
+  displayName: "案件 (Placement Offer)",
+  pluralDisplayName: "案件 (Placement Offer)s",
+  description: "An extracted SES placement offer representing a specific engineer engagement opportunity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ankenId: str(),
+    entityId: str(),
     ankenTitle: str(),
-    ankenDescription: str(),
-    ankenBudget: dbl(),
-    ankenStatus: str(),
-    ankenReceivedAt: ts(),
-    ankenUpdatedAt: ts(),
-    ingestedEmailId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ankenJokyoState: str(),
+    monthlyBudget: dbl(),
+    isRequired: bool(),
+    extractedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,97 +153,26 @@ export const objAnken = defineObject({
 
 export const objEngineer = defineObject({
   apiName: "Engineer",
-  displayName: "エンジニア",
-  pluralDisplayName: "エンジニアs",
-  description: "An individual engineer available for placement, tracked by the SES practice. Engineers are matched against 案件 during the 提案 phase.",
-  primaryKeyPropertyApiName: "engineerId",
-  titlePropertyApiName: "engineerId",
+  displayName: "エンジニア (Engineer)",
+  pluralDisplayName: "エンジニア (Engineer)s",
+  description: "An engineer available for SES placement, with skills and availability tracking.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    engineerId: str(),
+    entityId: str(),
     engineerName: str(),
-    engineerSkillLevel: int(),
-    engineerPrimaryStack: str(),
-    engineerAvailability: bool(),
-    engineerRegisteredAt: ts(),
-    proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHakenMoto = defineObject({
-  apiName: "HakenMoto",
-  displayName: "派遣元",
-  pluralDisplayName: "派遣元s",
-  description: "The originating company or entity that sends placement offers (案件) into the SES pipeline, typically via email.",
-  primaryKeyPropertyApiName: "hakenMotoId",
-  titlePropertyApiName: "hakenMotoId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    hakenMotoId: str(),
-    hakenMotoName: str(),
-    hakenMotoEmail: str(),
-    hakenMotoIsActive: bool(),
-    hakenMotoRegisteredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objJokyoRecord = defineObject({
-  apiName: "JokyoRecord",
-  displayName: "状況記録",
-  pluralDisplayName: "状況記録s",
-  description: "A single state-transition record in the 状況 (placement status) state machine for a given 案件. Tracks progression through states like 新規 → 提案中 → 成約/失注.",
-  primaryKeyPropertyApiName: "jokyoRecordId",
-  titlePropertyApiName: "jokyoRecordId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    jokyoRecordId: str(),
-    jokyoFromState: str(),
-    jokyoToState: str(),
-    jokyoReason: str(),
-    jokyoTransitionedAt: ts(),
-    jokyoIsTerminal: bool(),
-    ankenId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIngestedEmail = defineObject({
-  apiName: "IngestedEmail",
-  displayName: "受信箱メール",
-  pluralDisplayName: "受信箱メールs",
-  description: "A raw email ingested into the SES pipeline. The LLM extracts 案件 from each email and links them to the originating 派遣元.",
-  primaryKeyPropertyApiName: "ingestedEmailId",
-  titlePropertyApiName: "ingestedEmailId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    ingestedEmailId: str(),
-    ingestedEmailSubject: str(),
-    ingestedEmailFrom: str(),
-    ingestedEmailReceivedAt: ts(),
-    ingestedEmailProcessed: bool(),
-    ingestedEmailExtractionConfidence: dbl(),
-    hakenMotoId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    primarySkillSet: str(),
+    yearsOfExperience: int(),
+    isAvailable: bool(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,76 +180,133 @@ export const objIngestedEmail = defineObject({
 
 export const objEngineerProposal = defineObject({
   apiName: "EngineerProposal",
-  displayName: "提案",
-  pluralDisplayName: "提案s",
-  description: "A proposal linking a specific engineer to a 案件 during the 提案中 phase. Tracks whether the proposal was accepted or rejected.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
+  displayName: "提案書 (Proposal)",
+  pluralDisplayName: "提案書 (Proposal)s",
+  description: "A proposal linking a specific engineer to a specific placement offer.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
-    proposalRate: dbl(),
-    proposalStatus: str(),
-    proposalSubmittedAt: ts(),
-    proposalIsAccepted: bool(),
-    ankenId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    proposalSummary: str(),
+    proposedRate: dbl(),
+    isApproved: bool(),
+    submittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAnkenHasJokyoRecord = defineLink({
-  apiName: "ankenHasJokyoRecord",
-  one: {
-    object: objAnken,
-    metadata: {
-      apiName: "jokyoRecords",
-      displayName: "jokyoRecords",
-      pluralDisplayName: "jokyoRecords",
-      visibility: "NORMAL",
-    },
+export const objHakenMoto = defineObject({
+  apiName: "HakenMoto",
+  displayName: "案件元 (Placement Source)",
+  pluralDisplayName: "案件元 (Placement Source)s",
+  description: "The originating organization or channel from which a placement offer was received.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceName: str(),
+    sourceType: str(),
+    isActive: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objJokyoRecord,
-    metadata: {
-      apiName: "anken",
-      displayName: "anken",
-      pluralDisplayName: "anken",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "ankenId",
 });
 
-export const linkAnkenHasEngineerProposal = defineLink({
-  apiName: "ankenHasEngineerProposal",
+export const objIngestedEmail = defineObject({
+  apiName: "IngestedEmail",
+  displayName: "受信箱メール (Ingested Email)",
+  pluralDisplayName: "受信箱メール (Ingested Email)s",
+  description: "A raw email ingested into the pipeline as a potential source of placement offers.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    senderAddress: str(),
+    subjectLine: str(),
+    isProcessed: bool(),
+    receivedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objJokyoRecord = defineObject({
+  apiName: "JokyoRecord",
+  displayName: "状況記録 (Status Record)",
+  pluralDisplayName: "状況記録 (Status Record)s",
+  description: "A timestamped record of a state transition in the placement lifecycle.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    previousState: str(),
+    currentState: str(),
+    transitionReason: str(),
+    transitionedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkAnkenHasProposal = defineLink({
+  apiName: "ankenHasProposal",
   one: {
     object: objAnken,
     metadata: {
-      apiName: "engineerProposals",
-      displayName: "engineerProposals",
-      pluralDisplayName: "engineerProposals",
+      apiName: "proposals",
+      displayName: "proposals",
+      pluralDisplayName: "proposals",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEngineerProposal,
     metadata: {
-      apiName: "anken",
-      displayName: "anken",
-      pluralDisplayName: "anken",
+      apiName: "parentAnken",
+      displayName: "parentAnken",
+      pluralDisplayName: "parentAnken",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ankenId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkEngineerProposalTargetsEngineer = defineLink({
-  apiName: "engineerProposalTargetsEngineer",
+export const linkProposalForEngineer = defineLink({
+  apiName: "proposalForEngineer",
   one: {
     object: objEngineerProposal,
     metadata: {
@@ -288,91 +319,141 @@ export const linkEngineerProposalTargetsEngineer = defineLink({
   toMany: {
     object: objEngineer,
     metadata: {
-      apiName: "engineer",
-      displayName: "engineer",
-      pluralDisplayName: "engineer",
+      apiName: "parentProposal",
+      displayName: "parentProposal",
+      pluralDisplayName: "parentProposal",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proposalId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkHakenMotoSentIngestedEmail = defineLink({
-  apiName: "hakenMotoSentIngestedEmail",
+export const linkAnkenFromSource = defineLink({
+  apiName: "ankenFromSource",
   one: {
-    object: objHakenMoto,
+    object: objAnken,
     metadata: {
-      apiName: "ingestedEmails",
-      displayName: "ingestedEmails",
-      pluralDisplayName: "ingestedEmails",
+      apiName: "sourceAnken",
+      displayName: "sourceAnken",
+      pluralDisplayName: "sourceAnken",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIngestedEmail,
+    object: objHakenMoto,
     metadata: {
-      apiName: "hakenMoto",
-      displayName: "hakenMoto",
-      pluralDisplayName: "hakenMoto",
+      apiName: "sourceRecords",
+      displayName: "sourceRecords",
+      pluralDisplayName: "sourceRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "hakenMotoId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkIngestedEmailYieldsAnken = defineLink({
-  apiName: "ingestedEmailYieldsAnken",
+export const linkEmailYieldsAnken = defineLink({
+  apiName: "emailYieldsAnken",
   one: {
     object: objIngestedEmail,
     metadata: {
-      apiName: "anken",
-      displayName: "anken",
-      pluralDisplayName: "anken",
+      apiName: "extractedAnken",
+      displayName: "extractedAnken",
+      pluralDisplayName: "extractedAnken",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAnken,
     metadata: {
-      apiName: "ingestedEmails",
-      displayName: "ingestedEmails",
-      pluralDisplayName: "ingestedEmails",
+      apiName: "sourceEmail",
+      displayName: "sourceEmail",
+      pluralDisplayName: "sourceEmail",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ingestedEmailId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionRegisterHakenMoto = defineCreateObjectAction({
-  objectType: objHakenMoto,
-  apiName: "register-haken-moto",
-  displayName: "派遣元登録",
-  description: "Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.",
-  status: "active",
-  parameterConfiguration: {
-    hakenMotoId: reqStr(),
-    hakenMotoName: reqStr(),
-    hakenMotoEmail: reqStr(),
-    hakenMotoIsActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkAnkenHasJokyo = defineLink({
+  apiName: "ankenHasJokyo",
+  one: {
+    object: objAnken,
+    metadata: {
+      apiName: "jokyoRecords",
+      displayName: "jokyoRecords",
+      pluralDisplayName: "jokyoRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objJokyoRecord,
+    metadata: {
+      apiName: "parentAnken",
+      displayName: "parentAnken",
+      pluralDisplayName: "parentAnken",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "sesAnkenJokyoToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "sesAnkenJokyoGovernedRecords",
+      displayName: "sesAnkenJokyoGovernedRecords",
+      pluralDisplayName: "sesAnkenJokyoGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnken,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "sesAnkenJokyoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "sesAnkenJokyoDomainItems",
+      displayName: "sesAnkenJokyoDomainItems",
+      pluralDisplayName: "sesAnkenJokyoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnken,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionExtractAnkenFromEmail = defineCreateObjectAction({
   objectType: objAnken,
   apiName: "extract-anken-from-email",
-  displayName: "案件抽出",
-  description: "Trigger LLM extraction of a 案件 from an ingested email, creating a new Anken object linked to the source IngestedEmail.",
+  displayName: "Extract Anken from Email",
+  description: "Uses LLM extraction to parse a placement offer from an ingested email and create an Anken object.",
   status: "active",
   parameterConfiguration: {
-    ankenId: reqStr(),
+    entityId: reqStr(),
     ankenTitle: reqStr(),
-    ankenDescription: reqStr(),
-    ankenBudget: reqDbl(),
+    ankenJokyoState: reqStr(),
+    monthlyBudget: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,17 +462,17 @@ export const actionExtractAnkenFromEmail = defineCreateObjectAction({
   },
 });
 
-export const actionTransitionAnkenJokyo = defineCreateObjectAction({
-  objectType: objJokyoRecord,
-  apiName: "transition-anken-jokyo",
-  displayName: "状況遷移",
-  description: "Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.",
+export const actionRegisterHakenMoto = defineCreateObjectAction({
+  objectType: objHakenMoto,
+  apiName: "register-haken-moto",
+  displayName: "Register HakenMoto",
+  description: "Registers a new placement source (案件元) into the ontology.",
   status: "active",
   parameterConfiguration: {
-    jokyoRecordId: reqStr(),
-    jokyoFromState: reqStr(),
-    jokyoToState: reqStr(),
-    jokyoReason: reqStr(),
+    entityId: reqStr(),
+    sourceName: reqStr(),
+    sourceType: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,14 +484,33 @@ export const actionTransitionAnkenJokyo = defineCreateObjectAction({
 export const actionSubmitEngineerProposal = defineCreateObjectAction({
   objectType: objEngineerProposal,
   apiName: "submit-engineer-proposal",
-  displayName: "エンジニア提案",
-  description: "Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.",
+  displayName: "Submit Engineer Proposal",
+  description: "Creates a proposal linking an engineer to a specific placement offer.",
   status: "active",
   parameterConfiguration: {
-    proposalId: reqStr(),
-    proposalRate: reqDbl(),
-    proposalStatus: reqStr(),
-    proposalSubmittedAt: reqTs(),
+    entityId: reqStr(),
+    proposalSummary: reqStr(),
+    proposedRate: reqDbl(),
+    isApproved: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTransitionAnkenJokyo = defineCreateObjectAction({
+  objectType: objJokyoRecord,
+  apiName: "transition-anken-jokyo",
+  displayName: "Transition Anken Jokyo",
+  description: "Records a state transition for a placement offer's 状況 lifecycle.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    previousState: reqStr(),
+    currentState: reqStr(),
+    transitionReason: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,14 +522,14 @@ export const actionSubmitEngineerProposal = defineCreateObjectAction({
 export const actionCloseAnken = defineCreateObjectAction({
   objectType: objAnken,
   apiName: "close-anken",
-  displayName: "案件クローズ",
-  description: "Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.",
+  displayName: "Close Anken",
+  description: "Marks a placement offer as closed (filled or cancelled).",
   status: "active",
   parameterConfiguration: {
-    ankenId: reqStr(),
+    entityId: reqStr(),
     ankenTitle: reqStr(),
-    ankenDescription: reqStr(),
-    ankenBudget: reqDbl(),
+    ankenJokyoState: reqStr(),
+    monthlyBudget: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

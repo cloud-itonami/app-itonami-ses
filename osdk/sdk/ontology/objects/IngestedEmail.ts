@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HakenMoto } from './HakenMoto.js';
 import type { Anken } from './Anken.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +17,32 @@ import type {
 
 export namespace IngestedEmail {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hakenMotoId'
-    | 'ingestedEmailExtractionConfidence'
-    | 'ingestedEmailFrom'
-    | 'ingestedEmailId'
-    | 'ingestedEmailProcessed'
-    | 'ingestedEmailReceivedAt'
-    | 'ingestedEmailSubject'
+    | 'isProcessed'
+    | 'ontologyVerificationState'
+    | 'receivedAt'
+    | 'repositoryAnchorId'
+    | 'senderAddress'
+    | 'subjectLine'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anken: Anken.ObjectSet;
-    readonly hakenMoto: $SingleLinkAccessor<HakenMoto>;
+    readonly extractedAnken: Anken.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +58,12 @@ export namespace IngestedEmail {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -65,45 +76,39 @@ export namespace IngestedEmail {
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoId'
+     *   display name: 'IsProcessed'
      */
-    readonly hakenMotoId: $PropType['string'] | undefined;
+    readonly isProcessed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailExtractionConfidence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ingestedEmailExtractionConfidence: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailFrom'
+     *   display name: 'ReceivedAt'
      */
-    readonly ingestedEmailFrom: $PropType['string'] | undefined;
+    readonly receivedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ingestedEmailId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailProcessed'
+     *   display name: 'SenderAddress'
      */
-    readonly ingestedEmailProcessed: $PropType['boolean'] | undefined;
+    readonly senderAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailReceivedAt'
+     *   display name: 'SubjectLine'
      */
-    readonly ingestedEmailReceivedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IngestedEmailSubject'
-     */
-    readonly ingestedEmailSubject: $PropType['string'] | undefined;
+    readonly subjectLine: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,17 +142,17 @@ export interface IngestedEmail extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IngestedEmail';
-  primaryKeyApiName: 'ingestedEmailId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IngestedEmail.ObjectSet;
     props: IngestedEmail.Props;
     linksType: IngestedEmail.Links;
     strictProps: IngestedEmail.StrictProps;
-    requiredProps: 'ingestedEmailId';
+    requiredProps: 'entityId';
     apiName: 'IngestedEmail';
-    description: 'A raw email ingested into the SES pipeline. The LLM extracts 案件 from each email and links them to the originating 派遣元.';
-    displayName: '受信箱メール';
+    description: 'A raw email ingested into the pipeline as a potential source of placement offers.';
+    displayName: '受信箱メール (Ingested Email)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface IngestedEmail extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anken: $ObjectMetadata.Link<Anken, true>;
-      hakenMoto: $ObjectMetadata.Link<HakenMoto, false>;
+      extractedAnken: $ObjectMetadata.Link<Anken, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ingestedEmailId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +193,12 @@ export interface IngestedEmail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,45 +211,39 @@ export interface IngestedEmail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoId'
+       *   display name: 'IsProcessed'
        */
-      hakenMotoId: $PropertyDef<'string', 'nullable', 'single'>;
+      isProcessed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailExtractionConfidence'
+       *   display name: 'OntologyVerificationState'
        */
-      ingestedEmailExtractionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailFrom'
+       *   display name: 'ReceivedAt'
        */
-      ingestedEmailFrom: $PropertyDef<'string', 'nullable', 'single'>;
+      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ingestedEmailId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailProcessed'
+       *   display name: 'SenderAddress'
        */
-      ingestedEmailProcessed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      senderAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailReceivedAt'
+       *   display name: 'SubjectLine'
        */
-      ingestedEmailReceivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IngestedEmailSubject'
-       */
-      ingestedEmailSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      subjectLine: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +259,7 @@ export interface IngestedEmail extends $ObjectTypeDefinition {
     };
     rid: 'ri.IngestedEmail';
     status: 'ACTIVE';
-    titleProperty: 'ingestedEmailId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +269,7 @@ export const IngestedEmail = {
   type: 'object',
   apiName: 'IngestedEmail',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ingestedEmailId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IngestedEmail',

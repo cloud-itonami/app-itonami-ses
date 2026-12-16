@@ -18,31 +18,33 @@ import type {
 
 export namespace EngineerProposal {
   export type PropertyKeys =
-    | 'ankenId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
-    | 'proposalIsAccepted'
-    | 'proposalRate'
-    | 'proposalStatus'
-    | 'proposalSubmittedAt'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'proposalSummary'
+    | 'proposedRate'
+    | 'repositoryAnchorId'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anken: $SingleLinkAccessor<Anken>;
     readonly engineerProposals: Engineer.ObjectSet;
+    readonly parentAnken: $SingleLinkAccessor<Anken>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnkenId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ankenId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +60,12 @@ export namespace EngineerProposal {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,33 +78,39 @@ export namespace EngineerProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'IsApproved'
      */
-    readonly proposalId: $PropType['string'];
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalIsAccepted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalIsAccepted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalRate'
+     *   display name: 'ProposalSummary'
      */
-    readonly proposalRate: $PropType['double'] | undefined;
+    readonly proposalSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalStatus'
+     *   display name: 'ProposedRate'
      */
-    readonly proposalStatus: $PropType['string'] | undefined;
+    readonly proposedRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalSubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalSubmittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +144,17 @@ export interface EngineerProposal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EngineerProposal';
-  primaryKeyApiName: 'proposalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EngineerProposal.ObjectSet;
     props: EngineerProposal.Props;
     linksType: EngineerProposal.Links;
     strictProps: EngineerProposal.StrictProps;
-    requiredProps: 'proposalId';
+    requiredProps: 'entityId';
     apiName: 'EngineerProposal';
-    description: 'A proposal linking a specific engineer to a 案件 during the 提案中 phase. Tracks whether the proposal was accepted or rejected.';
-    displayName: '提案';
+    description: 'A proposal linking a specific engineer to a specific placement offer.';
+    displayName: '提案書 (Proposal)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +162,25 @@ export interface EngineerProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anken: $ObjectMetadata.Link<Anken, false>;
       engineerProposals: $ObjectMetadata.Link<Engineer, true>;
+      parentAnken: $ObjectMetadata.Link<Anken, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnkenId'
+       *   display name: 'CanonicalTargetId'
        */
-      ankenId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +196,12 @@ export interface EngineerProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -194,33 +214,39 @@ export interface EngineerProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'IsApproved'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalIsAccepted'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalIsAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalRate'
+       *   display name: 'ProposalSummary'
        */
-      proposalRate: $PropertyDef<'double', 'nullable', 'single'>;
+      proposalSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalStatus'
+       *   display name: 'ProposedRate'
        */
-      proposalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalSubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalSubmittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface EngineerProposal extends $ObjectTypeDefinition {
     };
     rid: 'ri.EngineerProposal';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const EngineerProposal = {
   type: 'object',
   apiName: 'EngineerProposal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EngineerProposal',

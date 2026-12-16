@@ -1,9 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JokyoRecord } from './JokyoRecord.js';
 import type { EngineerProposal } from './EngineerProposal.js';
+import type { HakenMoto } from './HakenMoto.js';
 import type { IngestedEmail } from './IngestedEmail.js';
+import type { JokyoRecord } from './JokyoRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,58 +22,38 @@ import type {
 
 export namespace Anken {
   export type PropertyKeys =
-    | 'ankenBudget'
-    | 'ankenDescription'
-    | 'ankenId'
-    | 'ankenReceivedAt'
-    | 'ankenStatus'
+    | 'ankenJokyoState'
     | 'ankenTitle'
-    | 'ankenUpdatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'extractedAt'
     | 'governanceStatus'
-    | 'ingestedEmailId'
+    | 'isRequired'
+    | 'monthlyBudget'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly engineerProposals: EngineerProposal.ObjectSet;
-    readonly ingestedEmails: $SingleLinkAccessor<IngestedEmail>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly jokyoRecords: JokyoRecord.ObjectSet;
+    readonly proposals: EngineerProposal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceAnken: HakenMoto.ObjectSet;
+    readonly sourceEmail: $SingleLinkAccessor<IngestedEmail>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnkenBudget'
+     *   display name: 'AnkenJokyoState'
      */
-    readonly ankenBudget: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AnkenDescription'
-     */
-    readonly ankenDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AnkenId'
-     */
-    readonly ankenId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AnkenReceivedAt'
-     */
-    readonly ankenReceivedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AnkenStatus'
-     */
-    readonly ankenStatus: $PropType['string'] | undefined;
+    readonly ankenJokyoState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +63,9 @@ export namespace Anken {
     /**
      *   property status: active
      *
-     *   display name: 'AnkenUpdatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ankenUpdatedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +81,21 @@ export namespace Anken {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExtractedAt'
+     */
+    readonly extractedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -110,9 +105,27 @@ export namespace Anken {
     /**
      *   property status: active
      *
-     *   display name: 'IngestedEmailId'
+     *   display name: 'IsRequired'
      */
-    readonly ingestedEmailId: $PropType['string'] | undefined;
+    readonly isRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MonthlyBudget'
+     */
+    readonly monthlyBudget: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,17 +159,17 @@ export interface Anken extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Anken';
-  primaryKeyApiName: 'ankenId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Anken.ObjectSet;
     props: Anken.Props;
     linksType: Anken.Links;
     strictProps: Anken.StrictProps;
-    requiredProps: 'ankenId';
+    requiredProps: 'entityId';
     apiName: 'Anken';
-    description: 'An open placement (案件) extracted from an incoming email by the LLM pipeline. Each 案件 represents a specific engineer-placement opportunity offered by a 派遣元.';
-    displayName: '案件';
+    description: 'An extracted SES placement offer representing a specific engineer engagement opportunity.';
+    displayName: '案件 (Placement Offer)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,50 +177,29 @@ export interface Anken extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engineerProposals: $ObjectMetadata.Link<EngineerProposal, true>;
-      ingestedEmails: $ObjectMetadata.Link<IngestedEmail, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       jokyoRecords: $ObjectMetadata.Link<JokyoRecord, true>;
+      proposals: $ObjectMetadata.Link<EngineerProposal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceAnken: $ObjectMetadata.Link<HakenMoto, true>;
+      sourceEmail: $ObjectMetadata.Link<IngestedEmail, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ankenId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnkenBudget'
+       *   display name: 'AnkenJokyoState'
        */
-      ankenBudget: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AnkenDescription'
-       */
-      ankenDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AnkenId'
-       */
-      ankenId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AnkenReceivedAt'
-       */
-      ankenReceivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AnkenStatus'
-       */
-      ankenStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ankenJokyoState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +209,9 @@ export interface Anken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnkenUpdatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      ankenUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,9 +227,21 @@ export interface Anken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExtractedAt'
+       */
+      extractedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,9 +251,27 @@ export interface Anken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestedEmailId'
+       *   display name: 'IsRequired'
        */
-      ingestedEmailId: $PropertyDef<'string', 'nullable', 'single'>;
+      isRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MonthlyBudget'
+       */
+      monthlyBudget: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +287,7 @@ export interface Anken extends $ObjectTypeDefinition {
     };
     rid: 'ri.Anken';
     status: 'ACTIVE';
-    titleProperty: 'ankenId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +297,7 @@ export const Anken = {
   type: 'object',
   apiName: 'Anken',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ankenId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Anken',

@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.sesengineerplacement.ontology
+(ontology cloud.itonami.sesankenjokyo.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ses")
-  (:iri-base "https://itonami.cloud/ns/ses-engineer-placement#")
+  (:iri-base "https://itonami.cloud/ns/ses-anken-jokyo#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ses-engineer-placement/Anken
+  (class :ses-anken-jokyo/Anken
     (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/ankenId)
-    (:required [:ses-engineer-placement/ankenId :ses-engineer-placement/ankenTitle :ses-engineer-placement/ankenDescription :ses-engineer-placement/ankenBudget :ses-engineer-placement/ankenStatus :ses-engineer-placement/ankenReceivedAt :ses-engineer-placement/ankenUpdatedAt :ses-engineer-placement/ingestedEmailId])
-    (:invariant "An Anken must transition through states in order: 新規 → 提案中 → (成約 | 失注); no backward transitions are permitted once a terminal state is reach")
-    (:meaning "governs the state machine for 案件 progression"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/ankenTitle :ses-anken-jokyo/ankenJokyoState :ses-anken-jokyo/monthlyBudget :ses-anken-jokyo/isRequired :ses-anken-jokyo/extractedAt])
+    (:invariant "An Anken may only transition through defined jokyo states in order; no state may be skipped or reversed without explicit operator override.")
+    (:meaning "Enforces valid state transitions on the Anken jokyo state machine."))
 
-  (class :ses-engineer-placement/Engineer
+  (class :ses-anken-jokyo/Engineer
     (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/engineerId)
-    (:required [:ses-engineer-placement/engineerId :ses-engineer-placement/engineerName :ses-engineer-placement/engineerSkillLevel :ses-engineer-placement/engineerPrimaryStack :ses-engineer-placement/engineerAvailability :ses-engineer-placement/engineerRegisteredAt :ses-engineer-placement/proposalId])
-    (:invariant "An EngineerProposal must reference exactly one Engineer, and that Engineer must have engineerAvailability=true at the time of submission.")
-    (:meaning "enforces the relationship between an EngineerProposal and its target Engineer"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/engineerName :ses-anken-jokyo/primarySkillSet :ses-anken-jokyo/yearsOfExperience :ses-anken-jokyo/isAvailable :ses-anken-jokyo/lastUpdated])
+    (:invariant "An EngineerProposal cannot be marked approved unless its linked Engineer is available and its proposedRate falls within the parent Anken's m")
+    (:meaning "Guards the approval step of an EngineerProposal."))
 
-  (class :ses-engineer-placement/HakenMoto
+  (class :ses-anken-jokyo/EngineerProposal
     (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/hakenMotoId)
-    (:required [:ses-engineer-placement/hakenMotoId :ses-engineer-placement/hakenMotoName :ses-engineer-placement/hakenMotoEmail :ses-engineer-placement/hakenMotoIsActive :ses-engineer-placement/hakenMotoRegisteredAt])
-    (:invariant "An IngestedEmail must have ingestedEmailFrom matching a registered HakenMoto's hakenMotoEmail before extraction is triggered.")
-    (:meaning "tracks the origin and processing state of each ingested email"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/proposalSummary :ses-anken-jokyo/proposedRate :ses-anken-jokyo/isApproved :ses-anken-jokyo/submittedAt])
+    (:invariant "An extracted Anken must contain a non-empty ankenTitle, a valid monthlyBudget (positive double), and a recognized ankenJokyoState before bei")
+    (:meaning "Validates LLM-extracted Anken data before admission."))
 
-  (class :ses-engineer-placement/JokyoRecord
+  (class :ses-anken-jokyo/HakenMoto
     (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/jokyoRecordId)
-    (:required [:ses-engineer-placement/jokyoRecordId :ses-engineer-placement/jokyoFromState :ses-engineer-placement/jokyoToState :ses-engineer-placement/jokyoReason :ses-engineer-placement/jokyoTransitionedAt :ses-engineer-placement/jokyoIsTerminal :ses-engineer-placement/ankenId])
-    (:invariant "Once a JokyoRecord has jokyoIsTerminal=true, no further JokyoRecord may be created for that Anken.")
-    (:meaning "prevents modification of 状況 records once a terminal state is reached"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/sourceName :ses-anken-jokyo/sourceType :ses-anken-jokyo/isActive :ses-anken-jokyo/registeredAt])
+    (:invariant "A HakenMoto must have isActive=true at the time of Anken creation; inactive sources are rejected at link time.")
+    (:meaning "Ensures only active sources can yield new placement offers."))
 
-  (class :ses-engineer-placement/IngestedEmail
+  (class :ses-anken-jokyo/IngestedEmail
     (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/ingestedEmailId)
-    (:required [:ses-engineer-placement/ingestedEmailId :ses-engineer-placement/ingestedEmailSubject :ses-engineer-placement/ingestedEmailFrom :ses-engineer-placement/ingestedEmailReceivedAt :ses-engineer-placement/ingestedEmailProcessed :ses-engineer-placement/ingestedEmailExtractionConfidence :ses-engineer-placement/hakenMotoId])
-    (:invariant "An IngestedEmail can only yield an Anken if the originating HakenMoto has hakenMotoIsActive=true.")
-    (:meaning "ensures only active 派遣元 can submit new 案件"))
-
-  (class :ses-engineer-placement/EngineerProposal
-    (:extends [:kotoba/Resource])
-    (:implements [:ses-engineer-placement/DomainGovernedArtifact])
-    (:primary-key :ses-engineer-placement/proposalId)
-    (:required [:ses-engineer-placement/proposalId :ses-engineer-placement/proposalRate :ses-engineer-placement/proposalStatus :ses-engineer-placement/proposalSubmittedAt :ses-engineer-placement/proposalIsAccepted :ses-engineer-placement/ankenId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/senderAddress :ses-anken-jokyo/subjectLine :ses-anken-jokyo/isProcessed :ses-anken-jokyo/receivedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A proposal linking a specific engineer to a 案件 during the 提案中 phase. Tracks whether the proposal was accepted or rejected."))
+    (:meaning "A raw email ingested into the pipeline as a potential source of placement offers."))
 
-  (relation :ses-engineer-placement/ankenHasJokyoRecord
-    (:from :ses-engineer-placement/Anken)
-    (:to :ses-engineer-placement/JokyoRecord)
-    (:foreign-key :ses-engineer-placement/ankenId))
+  (class :ses-anken-jokyo/JokyoRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ses-anken-jokyo/entityId)
+    (:required [:ses-anken-jokyo/entityId :ses-anken-jokyo/previousState :ses-anken-jokyo/currentState :ses-anken-jokyo/transitionReason :ses-anken-jokyo/transitionedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A timestamped record of a state transition in the placement lifecycle."))
 
-  (relation :ses-engineer-placement/ankenHasEngineerProposal
-    (:from :ses-engineer-placement/Anken)
-    (:to :ses-engineer-placement/EngineerProposal)
-    (:foreign-key :ses-engineer-placement/ankenId))
+  (relation :ses-anken-jokyo/ankenHasProposal
+    (:from :ses-anken-jokyo/Anken)
+    (:to :ses-anken-jokyo/EngineerProposal)
+    (:foreign-key :ses-anken-jokyo/entityId))
 
-  (relation :ses-engineer-placement/engineerProposalTargetsEngineer
-    (:from :ses-engineer-placement/EngineerProposal)
-    (:to :ses-engineer-placement/Engineer)
-    (:foreign-key :ses-engineer-placement/proposalId))
+  (relation :ses-anken-jokyo/proposalForEngineer
+    (:from :ses-anken-jokyo/EngineerProposal)
+    (:to :ses-anken-jokyo/Engineer)
+    (:foreign-key :ses-anken-jokyo/entityId))
 
-  (relation :ses-engineer-placement/hakenMotoSentIngestedEmail
-    (:from :ses-engineer-placement/HakenMoto)
-    (:to :ses-engineer-placement/IngestedEmail)
-    (:foreign-key :ses-engineer-placement/hakenMotoId))
+  (relation :ses-anken-jokyo/ankenFromSource
+    (:from :ses-anken-jokyo/Anken)
+    (:to :ses-anken-jokyo/HakenMoto)
+    (:foreign-key :ses-anken-jokyo/entityId))
 
-  (relation :ses-engineer-placement/ingestedEmailYieldsAnken
-    (:from :ses-engineer-placement/IngestedEmail)
-    (:to :ses-engineer-placement/Anken)
-    (:foreign-key :ses-engineer-placement/ingestedEmailId))
+  (relation :ses-anken-jokyo/emailYieldsAnken
+    (:from :ses-anken-jokyo/IngestedEmail)
+    (:to :ses-anken-jokyo/Anken)
+    (:foreign-key :ses-anken-jokyo/entityId))
 
-  (action :ses-engineer-placement/register-haken-moto
-    (:target :ses-engineer-placement/HakenMoto)
+  (relation :ses-anken-jokyo/ankenHasJokyo
+    (:from :ses-anken-jokyo/Anken)
+    (:to :ses-anken-jokyo/JokyoRecord)
+    (:foreign-key :ses-anken-jokyo/entityId))
+
+  (cross-relation :ses-anken-jokyo/sesAnkenJokyoToRepositoryAnchor
+    (:from :ses-anken-jokyo/Anken)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ses-anken-jokyo/repositoryAnchorId))
+
+  (cross-relation :ses-anken-jokyo/sesAnkenJokyoToCanonicalParent
+    (:from :ses-anken-jokyo/Anken)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ses-anken-jokyo/canonicalTargetId))
+
+  (action :ses-anken-jokyo/extract-anken-from-email
+    (:target :ses-anken-jokyo/Anken)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted."))
+    (:meaning "Uses LLM extraction to parse a placement offer from an ingested email and create an Anken object."))
 
-  (action :ses-engineer-placement/extract-anken-from-email
-    (:target :ses-engineer-placement/Anken)
+  (action :ses-anken-jokyo/register-haken-moto
+    (:target :ses-anken-jokyo/HakenMoto)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger LLM extraction of a 案件 from an ingested email, creating a new Anken object linked to the source IngestedEmail."))
+    (:meaning "Registers a new placement source (案件元) into the ontology."))
 
-  (action :ses-engineer-placement/transition-anken-jokyo
-    (:target :ses-engineer-placement/JokyoRecord)
+  (action :ses-anken-jokyo/submit-engineer-proposal
+    (:target :ses-anken-jokyo/EngineerProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約."))
+    (:meaning "Creates a proposal linking an engineer to a specific placement offer."))
 
-  (action :ses-engineer-placement/submit-engineer-proposal
-    (:target :ses-engineer-placement/EngineerProposal)
+  (action :ses-anken-jokyo/transition-anken-jokyo
+    (:target :ses-anken-jokyo/JokyoRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase."))
+    (:meaning "Records a state transition for a placement offer's 状況 lifecycle."))
 
-  (action :ses-engineer-placement/close-anken
-    (:target :ses-engineer-placement/Anken)
+  (action :ses-anken-jokyo/close-anken
+    (:target :ses-anken-jokyo/Anken)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions."))
+    (:meaning "Marks a placement offer as closed (filled or cancelled)."))
 
 )
