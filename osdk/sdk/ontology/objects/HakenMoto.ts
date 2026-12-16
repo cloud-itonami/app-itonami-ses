@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IngestedEmail } from './IngestedEmail.js';
+import type { Anken } from './Anken.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace HakenMoto {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hakenMotoEmail'
-    | 'hakenMotoId'
-    | 'hakenMotoIsActive'
-    | 'hakenMotoName'
-    | 'hakenMotoRegisteredAt'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'sourceName'
+    | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestedEmails: IngestedEmail.ObjectSet;
+    readonly sourceRecords: $SingleLinkAccessor<Anken>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,12 @@ export namespace HakenMoto {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,33 +76,39 @@ export namespace HakenMoto {
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoEmail'
+     *   display name: 'IsActive'
      */
-    readonly hakenMotoEmail: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hakenMotoId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoIsActive'
+     *   display name: 'RegisteredAt'
      */
-    readonly hakenMotoIsActive: $PropType['boolean'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly hakenMotoName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HakenMotoRegisteredAt'
+     *   display name: 'SourceName'
      */
-    readonly hakenMotoRegisteredAt: $PropType['timestamp'] | undefined;
+    readonly sourceName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceType'
+     */
+    readonly sourceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +142,17 @@ export interface HakenMoto extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HakenMoto';
-  primaryKeyApiName: 'hakenMotoId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HakenMoto.ObjectSet;
     props: HakenMoto.Props;
     linksType: HakenMoto.Links;
     strictProps: HakenMoto.StrictProps;
-    requiredProps: 'hakenMotoId';
+    requiredProps: 'entityId';
     apiName: 'HakenMoto';
-    description: 'The originating company or entity that sends placement offers (案件) into the SES pipeline, typically via email.';
-    displayName: '派遣元';
+    description: 'The originating organization or channel from which a placement offer was received.';
+    displayName: '案件元 (Placement Source)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface HakenMoto extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestedEmails: $ObjectMetadata.Link<IngestedEmail, true>;
+      sourceRecords: $ObjectMetadata.Link<Anken, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'hakenMotoId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +193,12 @@ export interface HakenMoto extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,33 +211,39 @@ export interface HakenMoto extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoEmail'
+       *   display name: 'IsActive'
        */
-      hakenMotoEmail: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoId'
+       *   display name: 'OntologyVerificationState'
        */
-      hakenMotoId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoIsActive'
+       *   display name: 'RegisteredAt'
        */
-      hakenMotoIsActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoName'
+       *   display name: 'RepositoryAnchorId'
        */
-      hakenMotoName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HakenMotoRegisteredAt'
+       *   display name: 'SourceName'
        */
-      hakenMotoRegisteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceType'
+       */
+      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface HakenMoto extends $ObjectTypeDefinition {
     };
     rid: 'ri.HakenMoto';
     status: 'ACTIVE';
-    titleProperty: 'hakenMotoId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const HakenMoto = {
   type: 'object',
   apiName: 'HakenMoto',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'hakenMotoId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HakenMoto',

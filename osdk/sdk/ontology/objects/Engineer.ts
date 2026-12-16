@@ -17,25 +17,33 @@ import type {
 
 export namespace Engineer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engineerAvailability'
-    | 'engineerId'
     | 'engineerName'
-    | 'engineerPrimaryStack'
-    | 'engineerRegisteredAt'
-    | 'engineerSkillLevel'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
+    | 'isAvailable'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'primarySkillSet'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'yearsOfExperience';
 
   export interface Links {
-    readonly engineer: $SingleLinkAccessor<EngineerProposal>;
+    readonly parentProposal: $SingleLinkAccessor<EngineerProposal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,39 +59,15 @@ export namespace Engineer {
     /**
      *   property status: active
      *
-     *   display name: 'EngineerAvailability'
-     */
-    readonly engineerAvailability: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngineerId'
-     */
-    readonly engineerId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EngineerName'
      */
     readonly engineerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EngineerPrimaryStack'
+     *   display name: 'EntityId'
      */
-    readonly engineerPrimaryStack: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngineerRegisteredAt'
-     */
-    readonly engineerRegisteredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngineerSkillLevel'
-     */
-    readonly engineerSkillLevel: $PropType['integer'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -99,9 +83,33 @@ export namespace Engineer {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'IsAvailable'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly isAvailable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrimarySkillSet'
+     */
+    readonly primarySkillSet: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +122,12 @@ export namespace Engineer {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'YearsOfExperience'
+     */
+    readonly yearsOfExperience: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,17 +149,17 @@ export interface Engineer extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Engineer';
-  primaryKeyApiName: 'engineerId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Engineer.ObjectSet;
     props: Engineer.Props;
     linksType: Engineer.Links;
     strictProps: Engineer.StrictProps;
-    requiredProps: 'engineerId';
+    requiredProps: 'entityId';
     apiName: 'Engineer';
-    description: 'An individual engineer available for placement, tracked by the SES practice. Engineers are matched against 案件 during the 提案 phase.';
-    displayName: 'エンジニア';
+    description: 'An engineer available for SES placement, with skills and availability tracking.';
+    displayName: 'エンジニア (Engineer)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +167,24 @@ export interface Engineer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engineer: $ObjectMetadata.Link<EngineerProposal, false>;
+      parentProposal: $ObjectMetadata.Link<EngineerProposal, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'engineerId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,39 +200,15 @@ export interface Engineer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngineerAvailability'
-       */
-      engineerAvailability: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngineerId'
-       */
-      engineerId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EngineerName'
        */
       engineerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EngineerPrimaryStack'
+       *   display name: 'EntityId'
        */
-      engineerPrimaryStack: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngineerRegisteredAt'
-       */
-      engineerRegisteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngineerSkillLevel'
-       */
-      engineerSkillLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +224,33 @@ export interface Engineer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'IsAvailable'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrimarySkillSet'
+       */
+      primarySkillSet: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,10 +263,16 @@ export interface Engineer extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'YearsOfExperience'
+       */
+      yearsOfExperience: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.Engineer';
     status: 'ACTIVE';
-    titleProperty: 'engineerId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const Engineer = {
   type: 'object',
   apiName: 'Engineer',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'engineerId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Engineer',

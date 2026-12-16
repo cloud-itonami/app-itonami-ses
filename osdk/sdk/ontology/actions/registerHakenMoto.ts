@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHakenMoto {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace registerHakenMoto {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,35 +47,41 @@ export namespace registerHakenMoto {
       nullable: false;
       type: 'string';
     };
-    hakenMotoEmail: {
-      displayName: 'HakenMotoEmail';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    hakenMotoId: {
-      displayName: 'HakenMotoId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    hakenMotoIsActive: {
-      displayName: 'HakenMotoIsActive';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    hakenMotoName: {
-      displayName: 'HakenMotoName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceName: {
+      displayName: 'SourceName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hakenMotoRegisteredAt: {
-      displayName: 'HakenMotoRegisteredAt';
+    sourceType: {
+      displayName: 'SourceType';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace registerHakenMoto {
   };
 
   /**
-   * Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.
+   * Registers a new placement source (案件元) into the ontology.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hakenMotoEmail: ActionParam.PrimitiveType<'string'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly hakenMotoId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly hakenMotoIsActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly hakenMotoName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly hakenMotoRegisteredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly sourceName: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerHakenMoto {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.
+     * Registers a new placement source (案件元) into the ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHakenMoto.Params,
@@ -124,29 +148,32 @@ export namespace registerHakenMoto {
 }
 
 /**
- * Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.
+ * Registers a new placement source (案件元) into the ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hakenMotoEmail
- * @param {ActionParam.PrimitiveType<"string">} hakenMotoId
- * @param {ActionParam.PrimitiveType<"boolean">} hakenMotoIsActive
- * @param {ActionParam.PrimitiveType<"string">} hakenMotoName
- * @param {ActionParam.PrimitiveType<"timestamp">} [hakenMotoRegisteredAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceName
+ * @param {ActionParam.PrimitiveType<"string">} sourceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerHakenMoto extends ActionDefinition<registerHakenMoto.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHakenMoto';
-    description: 'Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.';
-    displayName: '派遣元登録';
+    description: 'Registers a new placement source (案件元) into the ontology.';
+    displayName: 'Register HakenMoto';
     modifiedEntities: {
       HakenMoto: {
         created: true;

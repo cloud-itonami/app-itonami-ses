@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitEngineerProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    ankenId: {
-      displayName: 'AnkenId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,6 +29,12 @@ export namespace submitEngineerProposal {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,34 +47,40 @@ export namespace submitEngineerProposal {
       nullable: false;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
+    isApproved: {
+      displayName: 'IsApproved';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    proposalSummary: {
+      displayName: 'ProposalSummary';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    proposalIsAccepted: {
-      displayName: 'ProposalIsAccepted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    proposalRate: {
-      displayName: 'ProposalRate';
+    proposedRate: {
+      displayName: 'ProposedRate';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    proposalStatus: {
-      displayName: 'ProposalStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    proposalSubmittedAt: {
-      displayName: 'ProposalSubmittedAt';
+    submittedAt: {
+      displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -86,28 +98,32 @@ export namespace submitEngineerProposal {
   };
 
   /**
-   * Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.
+   * Creates a proposal linking an engineer to a specific placement offer.
    */
   export interface Params {
-    readonly ankenId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly proposalIsAccepted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalRate: ActionParam.PrimitiveType<'double'>;
+    readonly proposalSummary: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalStatus: ActionParam.PrimitiveType<'string'>;
+    readonly proposedRate: ActionParam.PrimitiveType<'double'>;
 
-    readonly proposalSubmittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace submitEngineerProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.
+     * Creates a proposal linking an engineer to a specific placement offer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitEngineerProposal.Params,
@@ -132,30 +148,32 @@ export namespace submitEngineerProposal {
 }
 
 /**
- * Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.
+ * Creates a proposal linking an engineer to a specific placement offer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [ankenId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"boolean">} [proposalIsAccepted]
- * @param {ActionParam.PrimitiveType<"double">} proposalRate
- * @param {ActionParam.PrimitiveType<"string">} proposalStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} proposalSubmittedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proposalSummary
+ * @param {ActionParam.PrimitiveType<"double">} proposedRate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitEngineerProposal extends ActionDefinition<submitEngineerProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitEngineerProposal';
-    description: 'Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.';
-    displayName: 'エンジニア提案';
+    description: 'Creates a proposal linking an engineer to a specific placement offer.';
+    displayName: 'Submit Engineer Proposal';
     modifiedEntities: {
       EngineerProposal: {
         created: true;

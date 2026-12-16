@@ -2,8 +2,8 @@
   "actionTypes": {
     "close-anken": {
       "apiName": "close-anken",
-      "description": "Mark a 案件 as closed (成約 or 失注), setting its terminal state and preventing further 状況 transitions.",
-      "displayName": "案件クローズ",
+      "description": "Marks a placement offer as closed (filled or cancelled).",
+      "displayName": "Close Anken",
       "operations": [
         {
           "objectTypeApiName": "Anken",
@@ -11,49 +11,13 @@
         }
       ],
       "parameters": {
-        "ankenBudget": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AnkenBudget",
-          "required": true,
-          "typeClasses": []
-        },
-        "ankenDescription": {
+        "ankenJokyoState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnkenDescription",
+          "displayName": "AnkenJokyoState",
           "required": true,
-          "typeClasses": []
-        },
-        "ankenId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AnkenId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ankenReceivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AnkenReceivedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "ankenStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AnkenStatus",
-          "required": false,
           "typeClasses": []
         },
         "ankenTitle": {
@@ -65,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "ankenUpdatedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AnkenUpdatedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -89,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,6 +91,15 @@
               }
             }
           }
+        },
+        "extractedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExtractedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -154,12 +136,39 @@
             }
           }
         },
-        "ingestedEmailId": {
+        "isRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "monthlyBudget": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonthlyBudget",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IngestedEmailId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -187,8 +196,8 @@
     },
     "extract-anken-from-email": {
       "apiName": "extract-anken-from-email",
-      "description": "Trigger LLM extraction of a 案件 from an ingested email, creating a new Anken object linked to the source IngestedEmail.",
-      "displayName": "案件抽出",
+      "description": "Uses LLM extraction to parse a placement offer from an ingested email and create an Anken object.",
+      "displayName": "Extract Anken from Email",
       "operations": [
         {
           "objectTypeApiName": "Anken",
@@ -196,49 +205,13 @@
         }
       ],
       "parameters": {
-        "ankenBudget": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AnkenBudget",
-          "required": true,
-          "typeClasses": []
-        },
-        "ankenDescription": {
+        "ankenJokyoState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnkenDescription",
+          "displayName": "AnkenJokyoState",
           "required": true,
-          "typeClasses": []
-        },
-        "ankenId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AnkenId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ankenReceivedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AnkenReceivedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "ankenStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AnkenStatus",
-          "required": false,
           "typeClasses": []
         },
         "ankenTitle": {
@@ -250,12 +223,12 @@
           "required": true,
           "typeClasses": []
         },
-        "ankenUpdatedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AnkenUpdatedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -274,6 +247,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -303,6 +285,15 @@
               }
             }
           }
+        },
+        "extractedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExtractedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -339,12 +330,39 @@
             }
           }
         },
-        "ingestedEmailId": {
+        "isRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "monthlyBudget": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonthlyBudget",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IngestedEmailId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -372,8 +390,8 @@
     },
     "register-haken-moto": {
       "apiName": "register-haken-moto",
-      "description": "Register a new 派遣元 (dispatching entity) into the SES pipeline so its emails can be ingested and 案件 extracted.",
-      "displayName": "派遣元登録",
+      "description": "Registers a new placement source (案件元) into the ontology.",
+      "displayName": "Register HakenMoto",
       "operations": [
         {
           "objectTypeApiName": "HakenMoto",
@@ -381,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -396,6 +423,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -461,49 +497,58 @@
             }
           }
         },
-        "hakenMotoEmail": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HakenMotoEmail",
-          "required": true,
-          "typeClasses": []
-        },
-        "hakenMotoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HakenMotoId",
-          "required": true,
-          "typeClasses": []
-        },
-        "hakenMotoIsActive": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HakenMotoIsActive",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "hakenMotoName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HakenMotoName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "hakenMotoRegisteredAt": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "HakenMotoRegisteredAt",
+          "displayName": "RegisteredAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceName",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,8 +575,8 @@
     },
     "submit-engineer-proposal": {
       "apiName": "submit-engineer-proposal",
-      "description": "Submit a proposal linking a specific engineer to a 案件 during the 提案中 phase.",
-      "displayName": "エンジニア提案",
+      "description": "Creates a proposal linking an engineer to a specific placement offer.",
+      "displayName": "Submit Engineer Proposal",
       "operations": [
         {
           "objectTypeApiName": "EngineerProposal",
@@ -539,12 +584,12 @@
         }
       ],
       "parameters": {
-        "ankenId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnkenId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -563,6 +608,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -628,49 +682,58 @@
             }
           }
         },
-        "proposalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposalId",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposalIsAccepted": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ProposalIsAccepted",
-          "required": false,
-          "typeClasses": []
-        },
-        "proposalRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ProposalRate",
+          "displayName": "IsApproved",
           "required": true,
           "typeClasses": []
         },
-        "proposalStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalSummary",
           "required": true,
           "typeClasses": []
         },
-        "proposalSubmittedAt": {
+        "proposedRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ProposedRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProposalSubmittedAt",
-          "required": true,
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,8 +760,8 @@
     },
     "transition-anken-jokyo": {
       "apiName": "transition-anken-jokyo",
-      "description": "Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.",
-      "displayName": "状況遷移",
+      "description": "Records a state transition for a placement offer's 状況 lifecycle.",
+      "displayName": "Transition Anken Jokyo",
       "operations": [
         {
           "objectTypeApiName": "JokyoRecord",
@@ -706,12 +769,12 @@
         }
       ],
       "parameters": {
-        "ankenId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnkenId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -724,12 +787,30 @@
           "required": true,
           "typeClasses": []
         },
+        "currentState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentState",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -795,57 +876,48 @@
             }
           }
         },
-        "jokyoFromState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JokyoFromState",
-          "required": true,
-          "typeClasses": []
-        },
-        "jokyoIsTerminal": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "JokyoIsTerminal",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "jokyoReason": {
+        "previousState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JokyoReason",
+          "displayName": "PreviousState",
           "required": true,
           "typeClasses": []
         },
-        "jokyoRecordId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JokyoRecordId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "jokyoToState": {
+        "transitionReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JokyoToState",
+          "displayName": "TransitionReason",
           "required": true,
           "typeClasses": []
         },
-        "jokyoTransitionedAt": {
+        "transitionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "JokyoTransitionedAt",
+          "displayName": "TransitionedAt",
           "required": false,
           "typeClasses": []
         },
@@ -874,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ses under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Anken": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,28 +1057,54 @@
       },
       "linkTypes": [
         {
-          "apiName": "jokyoRecords",
+          "apiName": "proposals",
           "cardinality": "MANY",
-          "displayName": "jokyoRecords",
-          "linkTypeRid": "ri.Anken.anken-has-jokyo-record.JokyoRecord",
-          "objectTypeApiName": "JokyoRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "engineerProposals",
-          "cardinality": "MANY",
-          "displayName": "engineerProposals",
-          "linkTypeRid": "ri.Anken.anken-has-engineer-proposal.EngineerProposal",
+          "displayName": "proposals",
+          "linkTypeRid": "ri.Anken.anken-has-proposal.EngineerProposal",
           "objectTypeApiName": "EngineerProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ingestedEmails",
+          "apiName": "sourceAnken",
+          "cardinality": "MANY",
+          "displayName": "sourceAnken",
+          "linkTypeRid": "ri.Anken.anken-from-source.HakenMoto",
+          "objectTypeApiName": "HakenMoto",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceEmail",
           "cardinality": "ONE",
-          "displayName": "ingestedEmails",
-          "foreignKeyPropertyApiName": "ingestedEmailId",
-          "linkTypeRid": "ri.IngestedEmail.ingested-email-yields-anken.Anken",
+          "displayName": "sourceEmail",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IngestedEmail.email-yields-anken.Anken",
           "objectTypeApiName": "IngestedEmail",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "jokyoRecords",
+          "cardinality": "MANY",
+          "displayName": "jokyoRecords",
+          "linkTypeRid": "ri.Anken.anken-has-jokyo.JokyoRecord",
+          "objectTypeApiName": "JokyoRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ses-anken-jokyo-to-repository-anchor.Anken",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ses-anken-jokyo-to-canonical-parent.Anken",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1022,70 +1112,22 @@
         "aliases": [],
         "apiName": "Anken",
         "datasources": [],
-        "description": "An open placement (案件) extracted from an incoming email by the LLM pipeline. Each 案件 represents a specific engineer-placement opportunity offered by a 派遣元.",
-        "displayName": "案件",
+        "description": "An extracted SES placement offer representing a specific engineer engagement opportunity.",
+        "displayName": "案件 (Placement Offer)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ankenId",
+        "primaryKey": "entityId",
         "properties": {
-          "ankenBudget": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "AnkenBudget",
-            "rid": "ri.Anken.ankenBudget",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ankenDescription": {
+          "ankenJokyoState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnkenDescription",
-            "rid": "ri.Anken.ankenDescription",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ankenId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AnkenId",
-            "rid": "ri.Anken.ankenId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ankenReceivedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AnkenReceivedAt",
-            "rid": "ri.Anken.ankenReceivedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ankenStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AnkenStatus",
-            "rid": "ri.Anken.ankenStatus",
+            "displayName": "AnkenJokyoState",
+            "rid": "ri.Anken.ankenJokyoState",
             "status": {
               "type": "active"
             },
@@ -1104,12 +1146,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ankenUpdatedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AnkenUpdatedAt",
-            "rid": "ri.Anken.ankenUpdatedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Anken.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1140,12 +1182,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Anken.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.Anken.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "extractedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExtractedAt",
+            "rid": "ri.Anken.extractedAt",
             "status": {
               "type": "active"
             },
@@ -1164,12 +1230,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedEmailId": {
+          "isRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRequired",
+            "rid": "ri.Anken.isRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monthlyBudget": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MonthlyBudget",
+            "rid": "ri.Anken.monthlyBudget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IngestedEmailId",
-            "rid": "ri.Anken.ingestedEmailId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Anken.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Anken.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1203,14 +1305,14 @@
         },
         "rid": "ri.Anken",
         "status": "ACTIVE",
-        "titleProperty": "ankenId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Engineer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1219,11 +1321,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "engineer",
+          "apiName": "parentProposal",
           "cardinality": "ONE",
-          "displayName": "engineer",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.EngineerProposal.engineer-proposal-targets-engineer.Engineer",
+          "displayName": "parentProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EngineerProposal.proposal-for-engineer.Engineer",
           "objectTypeApiName": "EngineerProposal",
           "status": "ACTIVE"
         }
@@ -1232,16 +1334,28 @@
         "aliases": [],
         "apiName": "Engineer",
         "datasources": [],
-        "description": "An individual engineer available for placement, tracked by the SES practice. Engineers are matched against 案件 during the 提案 phase.",
-        "displayName": "エンジニア",
+        "description": "An engineer available for SES placement, with skills and availability tracking.",
+        "displayName": "エンジニア (Engineer)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "engineerId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Engineer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1266,30 +1380,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engineerAvailability": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EngineerAvailability",
-            "rid": "ri.Engineer.engineerAvailability",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engineerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EngineerId",
-            "rid": "ri.Engineer.engineerId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "engineerName": {
             "dataType": {
               "type": "string"
@@ -1302,36 +1392,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engineerPrimaryStack": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EngineerPrimaryStack",
-            "rid": "ri.Engineer.engineerPrimaryStack",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engineerRegisteredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EngineerRegisteredAt",
-            "rid": "ri.Engineer.engineerRegisteredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engineerSkillLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EngineerSkillLevel",
-            "rid": "ri.Engineer.engineerSkillLevel",
+            "displayName": "EntityId",
+            "rid": "ri.Engineer.entityId",
             "status": {
               "type": "active"
             },
@@ -1362,12 +1428,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "isAvailable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAvailable",
+            "rid": "ri.Engineer.isAvailable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.Engineer.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.Engineer.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Engineer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "primarySkillSet": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrimarySkillSet",
+            "rid": "ri.Engineer.primarySkillSet",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Engineer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1397,18 +1511,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "yearsOfExperience": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "YearsOfExperience",
+            "rid": "ri.Engineer.yearsOfExperience",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Engineer",
         "status": "ACTIVE",
-        "titleProperty": "engineerId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EngineerProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1417,11 +1543,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "anken",
+          "apiName": "parentAnken",
           "cardinality": "ONE",
-          "displayName": "anken",
-          "foreignKeyPropertyApiName": "ankenId",
-          "linkTypeRid": "ri.Anken.anken-has-engineer-proposal.EngineerProposal",
+          "displayName": "parentAnken",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Anken.anken-has-proposal.EngineerProposal",
           "objectTypeApiName": "Anken",
           "status": "ACTIVE"
         },
@@ -1429,7 +1555,7 @@
           "apiName": "engineerProposals",
           "cardinality": "MANY",
           "displayName": "engineerProposals",
-          "linkTypeRid": "ri.EngineerProposal.engineer-proposal-targets-engineer.Engineer",
+          "linkTypeRid": "ri.EngineerProposal.proposal-for-engineer.Engineer",
           "objectTypeApiName": "Engineer",
           "status": "ACTIVE"
         }
@@ -1438,22 +1564,22 @@
         "aliases": [],
         "apiName": "EngineerProposal",
         "datasources": [],
-        "description": "A proposal linking a specific engineer to a 案件 during the 提案中 phase. Tracks whether the proposal was accepted or rejected.",
-        "displayName": "提案",
+        "description": "A proposal linking a specific engineer to a specific placement offer.",
+        "displayName": "提案書 (Proposal)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "entityId",
         "properties": {
-          "ankenId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnkenId",
-            "rid": "ri.EngineerProposal.ankenId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EngineerProposal.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1484,6 +1610,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EngineerProposal.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1508,60 +1646,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProposalId",
-            "rid": "ri.EngineerProposal.proposalId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalIsAccepted": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ProposalIsAccepted",
-            "rid": "ri.EngineerProposal.proposalIsAccepted",
+            "displayName": "IsApproved",
+            "rid": "ri.EngineerProposal.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ProposalRate",
-            "rid": "ri.EngineerProposal.proposalRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalStatus",
-            "rid": "ri.EngineerProposal.proposalStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EngineerProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalSubmittedAt": {
+          "proposalSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalSummary",
+            "rid": "ri.EngineerProposal.proposalSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ProposedRate",
+            "rid": "ri.EngineerProposal.proposedRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EngineerProposal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProposalSubmittedAt",
-            "rid": "ri.EngineerProposal.proposalSubmittedAt",
+            "displayName": "SubmittedAt",
+            "rid": "ri.EngineerProposal.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1595,14 +1745,14 @@
         },
         "rid": "ri.EngineerProposal",
         "status": "ACTIVE",
-        "titleProperty": "proposalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HakenMoto": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1611,11 +1761,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestedEmails",
-          "cardinality": "MANY",
-          "displayName": "ingestedEmails",
-          "linkTypeRid": "ri.HakenMoto.haken-moto-sent-ingested-email.IngestedEmail",
-          "objectTypeApiName": "IngestedEmail",
+          "apiName": "sourceRecords",
+          "cardinality": "ONE",
+          "displayName": "sourceRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Anken.anken-from-source.HakenMoto",
+          "objectTypeApiName": "Anken",
           "status": "ACTIVE"
         }
       ],
@@ -1623,16 +1774,28 @@
         "aliases": [],
         "apiName": "HakenMoto",
         "datasources": [],
-        "description": "The originating company or entity that sends placement offers (案件) into the SES pipeline, typically via email.",
-        "displayName": "派遣元",
+        "description": "The originating organization or channel from which a placement offer was received.",
+        "displayName": "案件元 (Placement Source)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "hakenMotoId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HakenMoto.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1651,6 +1814,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HakenMoto.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HakenMoto.entityId",
             "status": {
               "type": "active"
             },
@@ -1681,60 +1856,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hakenMotoEmail": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HakenMotoEmail",
-            "rid": "ri.HakenMoto.hakenMotoEmail",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hakenMotoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HakenMotoId",
-            "rid": "ri.HakenMoto.hakenMotoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hakenMotoIsActive": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HakenMotoIsActive",
-            "rid": "ri.HakenMoto.hakenMotoIsActive",
+            "displayName": "IsActive",
+            "rid": "ri.HakenMoto.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hakenMotoName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HakenMotoName",
-            "rid": "ri.HakenMoto.hakenMotoName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HakenMoto.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hakenMotoRegisteredAt": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HakenMotoRegisteredAt",
-            "rid": "ri.HakenMoto.hakenMotoRegisteredAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.HakenMoto.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HakenMoto.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceName",
+            "rid": "ri.HakenMoto.sourceName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceType",
+            "rid": "ri.HakenMoto.sourceType",
             "status": {
               "type": "active"
             },
@@ -1768,14 +1955,14 @@
         },
         "rid": "ri.HakenMoto",
         "status": "ACTIVE",
-        "titleProperty": "hakenMotoId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "IngestedEmail": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1784,19 +1971,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "hakenMoto",
-          "cardinality": "ONE",
-          "displayName": "hakenMoto",
-          "foreignKeyPropertyApiName": "hakenMotoId",
-          "linkTypeRid": "ri.HakenMoto.haken-moto-sent-ingested-email.IngestedEmail",
-          "objectTypeApiName": "HakenMoto",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "anken",
+          "apiName": "extractedAnken",
           "cardinality": "MANY",
-          "displayName": "anken",
-          "linkTypeRid": "ri.IngestedEmail.ingested-email-yields-anken.Anken",
+          "displayName": "extractedAnken",
+          "linkTypeRid": "ri.IngestedEmail.email-yields-anken.Anken",
           "objectTypeApiName": "Anken",
           "status": "ACTIVE"
         }
@@ -1805,16 +1983,28 @@
         "aliases": [],
         "apiName": "IngestedEmail",
         "datasources": [],
-        "description": "A raw email ingested into the SES pipeline. The LLM extracts 案件 from each email and links them to the originating 派遣元.",
-        "displayName": "受信箱メール",
+        "description": "A raw email ingested into the pipeline as a potential source of placement offers.",
+        "displayName": "受信箱メール (Ingested Email)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ingestedEmailId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IngestedEmail.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1833,6 +2023,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.IngestedEmail.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.IngestedEmail.entityId",
             "status": {
               "type": "active"
             },
@@ -1863,84 +2065,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hakenMotoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HakenMotoId",
-            "rid": "ri.IngestedEmail.hakenMotoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestedEmailExtractionConfidence": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "IngestedEmailExtractionConfidence",
-            "rid": "ri.IngestedEmail.ingestedEmailExtractionConfidence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestedEmailFrom": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IngestedEmailFrom",
-            "rid": "ri.IngestedEmail.ingestedEmailFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestedEmailId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IngestedEmailId",
-            "rid": "ri.IngestedEmail.ingestedEmailId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestedEmailProcessed": {
+          "isProcessed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IngestedEmailProcessed",
-            "rid": "ri.IngestedEmail.ingestedEmailProcessed",
+            "displayName": "IsProcessed",
+            "rid": "ri.IngestedEmail.isProcessed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedEmailReceivedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IngestedEmailReceivedAt",
-            "rid": "ri.IngestedEmail.ingestedEmailReceivedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ingestedEmailSubject": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IngestedEmailSubject",
-            "rid": "ri.IngestedEmail.ingestedEmailSubject",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IngestedEmail.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReceivedAt",
+            "rid": "ri.IngestedEmail.receivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IngestedEmail.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "senderAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SenderAddress",
+            "rid": "ri.IngestedEmail.senderAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subjectLine": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubjectLine",
+            "rid": "ri.IngestedEmail.subjectLine",
             "status": {
               "type": "active"
             },
@@ -1974,14 +2164,14 @@
         },
         "rid": "ri.IngestedEmail",
         "status": "ACTIVE",
-        "titleProperty": "ingestedEmailId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "JokyoRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1990,11 +2180,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "anken",
+          "apiName": "parentAnken",
           "cardinality": "ONE",
-          "displayName": "anken",
-          "foreignKeyPropertyApiName": "ankenId",
-          "linkTypeRid": "ri.Anken.anken-has-jokyo-record.JokyoRecord",
+          "displayName": "parentAnken",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Anken.anken-has-jokyo.JokyoRecord",
           "objectTypeApiName": "Anken",
           "status": "ACTIVE"
         }
@@ -2003,22 +2193,22 @@
         "aliases": [],
         "apiName": "JokyoRecord",
         "datasources": [],
-        "description": "A single state-transition record in the 状況 (placement status) state machine for a given 案件. Tracks progression through states like 新規 → 提案中 → 成約/失注.",
-        "displayName": "状況記録",
+        "description": "A timestamped record of a state transition in the placement lifecycle.",
+        "displayName": "状況記録 (Status Record)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jokyoRecordId",
+        "primaryKey": "entityId",
         "properties": {
-          "ankenId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnkenId",
-            "rid": "ri.JokyoRecord.ankenId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JokyoRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2037,12 +2227,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "currentState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentState",
+            "rid": "ri.JokyoRecord.currentState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.JokyoRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.JokyoRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -2073,72 +2287,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jokyoFromState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JokyoFromState",
-            "rid": "ri.JokyoRecord.jokyoFromState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JokyoRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jokyoIsTerminal": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "JokyoIsTerminal",
-            "rid": "ri.JokyoRecord.jokyoIsTerminal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "jokyoReason": {
+          "previousState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JokyoReason",
-            "rid": "ri.JokyoRecord.jokyoReason",
+            "displayName": "PreviousState",
+            "rid": "ri.JokyoRecord.previousState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jokyoRecordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JokyoRecordId",
-            "rid": "ri.JokyoRecord.jokyoRecordId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JokyoRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jokyoToState": {
+          "transitionReason": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JokyoToState",
-            "rid": "ri.JokyoRecord.jokyoToState",
+            "displayName": "TransitionReason",
+            "rid": "ri.JokyoRecord.transitionReason",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jokyoTransitionedAt": {
+          "transitionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "JokyoTransitionedAt",
-            "rid": "ri.JokyoRecord.jokyoTransitionedAt",
+            "displayName": "TransitionedAt",
+            "rid": "ri.JokyoRecord.transitionedAt",
             "status": {
               "type": "active"
             },
@@ -2172,57 +2374,179 @@
         },
         "rid": "ri.JokyoRecord",
         "status": "ACTIVE",
-        "titleProperty": "jokyoRecordId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sesAnkenJokyoGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sesAnkenJokyoGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ses-anken-jokyo-to-repository-anchor.Anken",
+          "objectTypeApiName": "Anken",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sesAnkenJokyoDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sesAnkenJokyoDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ses-anken-jokyo-to-canonical-parent.Anken",
+          "objectTypeApiName": "Anken",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSes",
-    "description": "Ontology for the SES (システムエンジニアリングサービス) engineer-placement pipeline: ingesting 案件 (anken) from email, extracting with LLM, tracking 状況 (jokyo) through a state machine, and serving via XRPC/MCP.",
-    "displayName": "SES 案件・状況管理",
+    "description": "Ontology for the SES engineer-placement pipeline: ingests offers from email, extracts 案件 (anken), tracks 状況 (jokyo) through a state machine, and manages engineer proposals and 案件元 (anken source) recor",
+    "displayName": "SES Anken & Jokyo Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ses-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

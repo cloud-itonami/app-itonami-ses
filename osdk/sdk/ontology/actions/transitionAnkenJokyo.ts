@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionAnkenJokyo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    ankenId: {
-      displayName: 'AnkenId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,11 +23,23 @@ export namespace transitionAnkenJokyo {
       nullable: false;
       type: 'timestamp';
     };
+    currentState: {
+      displayName: 'CurrentState';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,41 +53,35 @@ export namespace transitionAnkenJokyo {
       nullable: false;
       type: 'string';
     };
-    jokyoFromState: {
-      displayName: 'JokyoFromState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    jokyoIsTerminal: {
-      displayName: 'JokyoIsTerminal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    jokyoReason: {
-      displayName: 'JokyoReason';
+    previousState: {
+      displayName: 'PreviousState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    jokyoRecordId: {
-      displayName: 'JokyoRecordId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    jokyoToState: {
-      displayName: 'JokyoToState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    jokyoTransitionedAt: {
-      displayName: 'JokyoTransitionedAt';
+    transitionedAt: {
+      displayName: 'TransitionedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    transitionReason: {
+      displayName: 'TransitionReason';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace transitionAnkenJokyo {
   };
 
   /**
-   * Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.
+   * Records a state transition for a placement offer's 状況 lifecycle.
    */
   export interface Params {
-    readonly ankenId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly currentState: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jokyoFromState: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jokyoIsTerminal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly previousState: ActionParam.PrimitiveType<'string'>;
 
-    readonly jokyoReason: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jokyoRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly transitionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly jokyoToState: ActionParam.PrimitiveType<'string'>;
-
-    readonly jokyoTransitionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly transitionReason: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace transitionAnkenJokyo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.
+     * Records a state transition for a placement offer's 状況 lifecycle.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionAnkenJokyo.Params,
@@ -140,31 +148,32 @@ export namespace transitionAnkenJokyo {
 }
 
 /**
- * Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.
+ * Records a state transition for a placement offer's 状況 lifecycle.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [ankenId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currentState
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jokyoFromState
- * @param {ActionParam.PrimitiveType<"boolean">} [jokyoIsTerminal]
- * @param {ActionParam.PrimitiveType<"string">} jokyoReason
- * @param {ActionParam.PrimitiveType<"string">} jokyoRecordId
- * @param {ActionParam.PrimitiveType<"string">} jokyoToState
- * @param {ActionParam.PrimitiveType<"timestamp">} [jokyoTransitionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} previousState
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [transitionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} transitionReason
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface transitionAnkenJokyo extends ActionDefinition<transitionAnkenJokyo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionAnkenJokyo';
-    description: "Record a state-machine transition for a 案件's 状況, advancing it through states like 新規 → 提案中 → 成約.";
-    displayName: '状況遷移';
+    description: "Records a state transition for a placement offer's 状況 lifecycle.";
+    displayName: 'Transition Anken Jokyo';
     modifiedEntities: {
       JokyoRecord: {
         created: true;

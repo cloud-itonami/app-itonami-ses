@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/ses-engineer-placement-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/ses-anken-jokyo-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-ses-v1';
 /**
